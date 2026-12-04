@@ -1,3 +1,7 @@
+NAME:JAGADISH V,
+REG NO:212225060094
+
+
 # Experiment: Design and Implementation of a Water Level Indicator Using STM32
 
 ## Aim
@@ -14,28 +18,6 @@ To design and implement a **Water Level Indicator using STM32 Nucleo-L031K6** th
 - Virtual Serial Monitor
 - Connecting wires
 
----
-
-## Theory
-
-A **Water Level Indicator** is used to monitor the amount of water present in a tank.
-
-In this experiment, a **potentiometer** is used in Wokwi to simulate the output of a water-level sensor. The potentiometer produces an analog voltage between **0 V and 3.3 V**.
-
-The analog signal is connected to the **PA0 ADC input** of the STM32 Nucleo-L031K6.
-
-The STM32 contains a **12-bit Analog-to-Digital Converter (ADC)**. Therefore, the analog input voltage is converted into a digital value between:
-
-- **0** → Minimum water level
-- **4095** → Maximum water level
-
-The ADC value is converted into a percentage, and the water level is classified as:
-
-- **LOW**
-- **MEDIUM**
-- **HIGH**
-
-The water-level information is displayed on the **Wokwi Serial Monitor** using UART communication.
 
 ---
 
@@ -49,48 +31,6 @@ The water-level information is displayed on the **Wokwi Serial Monitor** using U
 | USART2 TX | PA2 | Serial data transmission |
 | USART2 RX | PA15 | Serial data reception |
 
----
-
-## Block Diagram
-
-~~~text
-       Potentiometer
-   (Water Level Sensor)
-          │
-          │ Analog Signal
-          ▼
-       PA0 / ADC
-          │
-          ▼
-+-----------------------+
-| STM32 Nucleo-L031K6   |
-|                       |
-| ADC Conversion        |
-|        ↓              |
-| Water Level %         |
-|        ↓              |
-| LOW / MEDIUM / HIGH   |
-+-----------+-----------+
-            │
-            │ USART2
-            ▼
-      Serial Monitor
-            │
-            ▼
-   Water Level Display
-~~~
-
----
-
-## Water Level Classification
-
-| Water Level | Percentage | Indication |
-|---|---:|---|
-| Low | 0–30% | LOW |
-| Medium | 31–70% | MEDIUM |
-| High | 71–100% | HIGH |
-
----
 
 ## Algorithm
 
